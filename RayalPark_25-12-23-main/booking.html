@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking - Royal Park</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="hero-booking-section">
+    <h1>Find your next stay</h1>
+    <p>Search deals on hotels, homes, and much more...</p>
+
+    <div class="booking-main-bar">
+        <div class="input-item">
+            <i class="ri-search-line"></i>
+            <input type="text" id="location-input" placeholder="Where are you going?">
+        </div>
+
+        <div class="input-item" id="date-picker-trigger">
+            <i class="ri-calendar-line"></i>
+            <input type="text" id="check-dates" placeholder="Check-in date — Check-out date">
+        </div>
+
+        <div class="input-item guest-selector" id="guest-trigger">
+            <i class="ri-user-line"></i>
+            <span id="guest-display">2 adults · 0 children · 1 room</span>
+            <i class="ri-arrow-down-s-line arrow-icon"></i>
+            
+            <div class="guest-dropdown" id="guest-dropdown" style="display:none;">
+                <div class="dropdown-row">
+                    <span>Adults</span>
+                    <div class="counter">
+                        <button type="button" onclick="updateGuest('adults', -1)">-</button>
+                        <span id="count-adults">2</span>
+                        <button type="button" onclick="updateGuest('adults', 1)">+</button>
+                    </div>
+                </div>
+                <div class="dropdown-row">
+                    <span>Children</span>
+                    <div class="counter">
+                        <button type="button" onclick="updateGuest('children', -1)">-</button>
+                        <span id="count-children">0</span>
+                        <button type="button" onclick="updateGuest('children', 1)">+</button>
+                    </div>
+                </div>
+                <div class="dropdown-row">
+                    <span>Rooms</span>
+                    <div class="counter">
+                        <button type="button" onclick="updateGuest('rooms', -1)">-</button>
+                        <span id="count-rooms">1</span>
+                        <button type="button" onclick="updateGuest('rooms', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="booking-search-btn">Search</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script src="main.js"></script>
+</body>
+</html>
